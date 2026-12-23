@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SolProof — Solana Ecosystem &amp; On-Chain Dev-Proof Explorer</title>
+<meta name="description" content="SolProof checks any Solana coin with live data: price and markets from DexScreener, safety and holder checks from RugCheck, on-chain supply, and real dev-wallet transactions with Solscan receipts. Built by Gwinnypig.">
+<meta name="theme-color" content="#06090f">
+<meta name="author" content="Gwinnypig">
+<link rel="canonical" href="https://kantera657-blip.github.io/solproof/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolProof">
+<meta property="og:title" content="SolProof — Solana Ecosystem &amp; On-Chain Dev-Proof Explorer">
+<meta property="og:description" content="Live price, safety checks, on-chain supply and burns, honest dev-wallet activity, and a clean ecosystem map for any Solana coin. Built by Gwinnypig.">
+<meta property="og:url" content="https://kantera657-blip.github.io/solproof/">
+<meta property="og:image" content="https://kantera657-blip.github.io/solproof/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SolProof — Solana Ecosystem &amp; On-Chain Dev-Proof Explorer">
+<meta name="twitter:description" content="Live safety checks, on-chain supply and burns, honest dev-wallet activity and a clean ecosystem map for any Solana coin.">
+<meta name="twitter:image" content="https://kantera657-blip.github.io/solproof/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="logo.svg" alt="SolProof logo"><span>Sol<em>Proof</em></span></a>
+    <span class="tag">Live on-chain data</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero">
+    <h1>See what a Solana dev <em>actually</em> did on-chain.</h1>
+    <p>Paste any Solana mint or search a name/ticker. SolProof pulls live price and markets, safety checks, on-chain supply, the dev wallet's real transactions (buys, sells <em>and</em> burns), and every paired market — dust hidden by default.</p>
+    <form class="search" id="searchForm" autocomplete="off">
+      <input id="q" type="text" inputmode="text" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste mint address or search name / ticker" aria-label="Mint address or name">
+      <button class="btn primary" type="submit">Check</button>
+    </form>
+    <div class="chips" id="quickChips"><span class="lbl">Try live:</span></div>
+    <div class="chips watch hidden" id="watchChips"><span class="lbl">★ Watchlist:</span></div>
+    <div id="searchResults"></div>
+  </section>
+
+  <main id="app">
+    <div id="status"></div>
+    <div id="result" class="hidden">
+      <section class="card" id="overview"></section>
+      <div class="grid two">
+        <section class="card" id="supply"></section>
+        <section class="card" id="safety"></section>
+      </div>
+      <section class="card" id="devproof" style="margin-top:12px"></section>
+      <section class="card" id="ecosystem" style="margin-top:12px"></section>
+    </div>
+
+    <section class="card" id="intro" style="margin-top:14px">
+      <h2>What SolProof checks <span class="src">100% live public data</span></h2>
+      <div class="cmp">
+        <div>Token overview: live price, market cap, liquidity, 24h volume, buys/sells and price changes.</div>
+        <div>On-chain supply read straight from Solana, with burned amount when it can be verified.</div>
+        <div>Safety panel: mint &amp; freeze authority, LP lock/burn per pool, top holders, risk flags in plain English.</div>
+        <div>Honest dev proof: the dev wallet's recent on-chain transactions classified as buys, sells, burns, fee claims or "referenced only", each with a Solscan receipt.</div>
+        <div>Ecosystem explorer: every market for the coin plus coins paired against it, with dust (&lt;$100 liquidity) hidden by default.</div>
+      </div>
+      <p class="sub" style="margin-top:10px">Nothing here is financial advice. Data can lag a few seconds behind the chain.</p>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div><b>SolProof</b> · Solana Ecosystem &amp; On-Chain Dev-Proof Explorer</div>
+    <div>Built by <b>Gwinnypig</b></div>
+    <div>Sources: DexScreener API · RugCheck API · Public Solana RPC (PublicNode, Tatum gateway). Always verify on <a href="https://solscan.io" target="_blank" rel="noopener">Solscan</a>.</div>
+    <div id="sproofBadge"></div>
+  </div>
+</footer>
+<div id="toast" class="toast hidden" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
